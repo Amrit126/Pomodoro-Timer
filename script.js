@@ -37,6 +37,7 @@ start.addEventListener("click", ()=>{
     cntDown = setInterval(()=>{
         if (seconds.textContent <= 0){
             seconds.textContent = 59;
+            minutes.textContent--;
         }
         if (minutes.textContent < 0){
             clearInterval(cntDown);
