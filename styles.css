@@ -1,0 +1,76 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 30px;
+    gap: 10px;
+    background-color: beige;
+}
+
+.input{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input{
+    padding: 5px;
+    border: none;
+}
+
+.controls{
+    margin: 0 auto;
+}
+
+button{
+    padding: 7px;
+    border-radius: 10px;
+    background-color: grey;
+    transform: all 0.3s ease;
+    border: none;
+}
+
+button:hover{
+    background-color: black;
+    color: white;
+}
+
+
+.output{
+    display: none;
+    padding: 10px;
+}
+
+#timer{
+    text-align: center;
+    height: auto;
+    margin: 0.3em 0;
+}
+
+
+span{
+    margin: 5px;
+    padding: 5px;
+}
+
+.output div{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.output button{
+    width: 40%;
+    margin-top: 5px;
+}

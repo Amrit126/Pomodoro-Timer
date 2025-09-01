@@ -1,0 +1,59 @@
+const submit = document.getElementById("confirm");
+
+const time = document.getElementById("timer");
+const minutes = time.firstElementChild;
+const seconds = time.lastElementChild;
+
+const timeBlock = document.getElementById("output");
+
+submit.addEventListener("click", ()=>{
+    const userInput = document.querySelector("input");
+    if (!userInput.value){
+        alert("Please write a number(min: 5 & max: 999");
+        return;
+    }
+    if(userInput.value < 5 || userInput.value > 999){
+        alert("Number must be between 5 and 999");
+        return;
+    }
+    timeBlock.style.display = "block";
+    minutes.textContent = userInput.value;
+    userInput.value = "";
+})
+
+const start = document.getElementById("start");
+const skip = document.getElementById("skip");
+let cntDown;
+
+start.addEventListener("click", ()=>{
+    if (start.textContent === "Start"){
+        start.textContent = "Pause";
+    }else{
+        clearInterval(cntDown);
+        start.textContent = "Start";
+        return;
+    }
+
+    cntDown = setInterval(()=>{
+        if (seconds.textContent <= 0){
+            seconds.textContent = 59;
+        }
+        if (minutes.textContent < 0){
+            clearInterval(cntDown);
+            timeBlock.style.display = "none";
+        }
+        seconds.textContent--;
+    }, 1000)
+})
+
+skip.addEventListener("click", ()=>{
+    if (start.textContent === "Pause"){
+        start.textContent = "Start"
+    }
+    clearInterval(cntDown);
+    minutes.textContent = 0;
+    seconds.textContent = 0;
+    setTimeout(()=>{
+        timeBlock.style.display = "none";
+    }, 2000)
+})
