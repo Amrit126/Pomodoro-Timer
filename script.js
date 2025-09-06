@@ -17,7 +17,7 @@ submit.addEventListener("click", ()=>{
         return;
     }
     timeBlock.style.display = "block";
-    minutes.textContent = userInput.value;
+    minutes.textContent = String(userInput.value).padStart(2, "0");
     userInput.value = "";
 })
 
@@ -36,14 +36,16 @@ start.addEventListener("click", ()=>{
 
     cntDown = setInterval(()=>{
         if (seconds.textContent <= 0){
-            seconds.textContent = 59;
-            minutes.textContent--;
+            seconds.textContent = 60;
+            let minutesValue = Number(minutes.textContent)-1;
+            minutes.textContent = String(minutesValue).padStart(2, "0");
         }
         if (minutes.textContent < 0){
             clearInterval(cntDown);
             timeBlock.style.display = "none";
         }
-        seconds.textContent--;
+        let secondsValue = Number(seconds.textContent) - 1;
+        seconds.textContent = String(secondsValue).padStart(2, "0");
     }, 1000)
 })
 
@@ -52,8 +54,8 @@ skip.addEventListener("click", ()=>{
         start.textContent = "Start"
     }
     clearInterval(cntDown);
-    minutes.textContent = 0;
-    seconds.textContent = 0;
+    minutes.textContent = "00";
+    seconds.textContent = "00";
     setTimeout(()=>{
         timeBlock.style.display = "none";
     }, 2000)
